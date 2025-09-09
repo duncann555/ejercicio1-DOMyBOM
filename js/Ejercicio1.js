@@ -6,19 +6,17 @@ const juego = document.getElementById("juego");
 
 let numeroMagico = null;
 
-// Función para mostrar alertas dinámicas
-function mostrarAlerta(mensaje, tipo) {
+function mostrarAlerta(mensaje) {
   alerta.innerHTML = `
-    <div class="alert alert-${tipo} alert-dismissible fade show" role="alert">
+    <div class="alert alert-otroColor alert-dismissible fade show" role="alert">
       ${mensaje}
       <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
   `;
 }
 
-// Comenzar el juego
 comenzarBtn.addEventListener("click", () => {
-  numeroMagico = Math.floor(Math.random() * 100) + 1; // número entre 1 y 100
+  numeroMagico = Math.floor(Math.random() * 100) + 1;
   mostrarAlerta(
     "¡El juego ha comenzado! Ingresa un número entre 1 y 100.",
     "primary"
@@ -28,7 +26,6 @@ comenzarBtn.addEventListener("click", () => {
   numeroUsuario.focus();
 });
 
-// Verificar número ingresado
 enviarBtn.addEventListener("click", () => {
   const valor = parseInt(numeroUsuario.value);
 
